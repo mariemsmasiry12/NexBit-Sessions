@@ -48,7 +48,7 @@
 
             <div class="hero-visual">
                 <div class="hero-image">
-                    <span class="hero-n gradient-text">N</span>
+                    <img src="{{ asset('images/n-mark.png') }}" alt="NexBit" class="hero-n">
                 </div>
 
                 <div class="floating-card learning-card">

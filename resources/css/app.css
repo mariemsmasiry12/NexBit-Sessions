@@ -11,8 +11,10 @@
     --border: #221E3A;
     --text: #F4F3FA;
     --muted: #A9A6C0;
-    --teal: #39E1C7;
-    --purple: #6647FB;
+    --teal: #2AF3C9;
+    --blue: #2B9DF8;
+    --purple: #6F2EFD;
+    --brand-gradient: linear-gradient(135deg, #2AF3C9 0%, #2B9DF8 50%, #6F2EFD 100%);
     --warn: #F59E0B;
 }
 
@@ -33,22 +35,22 @@ a { color: inherit; text-decoration: none; }
 .nb-muted { color: var(--muted); }
 .nb-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; }
 .nb-bar { height: 8px; border-radius: 8px; background: var(--border); overflow: hidden; }
-.nb-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--purple)); }
+.nb-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue), var(--purple)); }
 .nb-input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid #2E2950; background: var(--bg-2); color: var(--text); font: 400 15px 'Cairo', sans-serif; }
 
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     min-height: 44px; padding: 0 24px; border-radius: 10px; border: 0;
-    background: var(--teal); color: var(--bg);
+    background: var(--brand-gradient); color: var(--bg);
     font: 700 15px 'Cairo', sans-serif; cursor: pointer; transition: .3s;
 }
-.btn:hover { background: var(--purple); color: #fff; transform: translateY(-2px); }
+.btn:hover { filter: brightness(1.1); box-shadow: 0 8px 24px rgba(43,157,248,.35); transform: translateY(-2px); }
 .btn-small { min-height: 40px; padding: 0 18px; font-size: 14px; }
 
 .logo { font-weight: 800; font-size: 25px; letter-spacing: 3px; direction: ltr; display: inline-block; }
-.logo span { color: var(--teal); }
+.logo span { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.gradient-text { background: linear-gradient(90deg, var(--teal), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradient-text { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
@@ -78,10 +80,10 @@ a { color: inherit; text-decoration: none; }
 .hero-visual { position: relative; padding: 15px; }
 .hero-image {
     height: 460px; position: relative; z-index: 2; border-radius: 160px 160px 12px 12px; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 35%, rgba(57,225,199,.28), transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(102,71,251,.35), transparent 60%), var(--surface);
+    background: radial-gradient(ellipse at 50% 35%, rgba(42,243,201,.28), transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(111,46,253,.35), transparent 60%), var(--surface);
     border: 1px solid var(--border); display: grid; place-items: center;
 }
-.hero-n { font-size: 240px; font-weight: 800; line-height: 1; direction: ltr; }
+.hero-n { width: 240px; height: auto; display: block; }
 .hero-decoration { position: absolute; inset: 0; border: 1px solid var(--teal); border-radius: 160px 160px 12px 12px; transform: translate(-18px, -12px); z-index: 1; opacity: .5; }
 .floating-card { position: absolute; z-index: 3; background: var(--surface-2); border: 1px solid var(--border); padding: 14px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 35px rgba(0,0,0,.4); border-radius: 12px; min-width: 200px; }
 .floating-card strong { display: block; font-size: 14px; }
@@ -111,7 +113,7 @@ a { color: inherit; text-decoration: none; }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .course-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: .3s; }
 .course-card:hover { transform: translateY(-6px); border-color: var(--teal); }
-.course-cover { height: 150px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(57,225,199,.18), rgba(102,71,251,.28)); font-size: 56px; font-weight: 800; direction: ltr; color: var(--text); }
+.course-cover { height: 150px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(42,243,201,.18), rgba(111,46,253,.28)); font-size: 56px; font-weight: 800; direction: ltr; color: var(--text); }
 .course-body { padding: 24px; }
 .course-tag { font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: 1px; direction: ltr; display: inline-block; }
 .course-body h3 { font-size: 20px; line-height: 1.5; margin: 10px 0 8px; }
@@ -128,7 +130,7 @@ a { color: inherit; text-decoration: none; }
 .about-item span { color: var(--muted); font-size: 14px; }
 .about-item i { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); color: var(--teal); display: grid; place-items: center; font-style: normal; font-weight: 700; }
 
-.cta-section { padding: 88px 24px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(102,71,251,.3), transparent 60%), var(--surface); border-top: 1px solid var(--border); }
+.cta-section { padding: 88px 24px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(111,46,253,.3), transparent 60%), var(--surface); border-top: 1px solid var(--border); }
 .cta-section p { margin: 14px 0 28px; }
 
 .footer { background: var(--bg-2); border-top: 1px solid var(--border); padding: 44px 0 20px; }
@@ -141,7 +143,7 @@ a { color: inherit; text-decoration: none; }
     .hero .container, .about-section .container { gap: 32px; }
     .category-grid { grid-template-columns: repeat(2, 1fr); }
     .hero-image { height: 400px; }
-    .hero-n { font-size: 200px; }
+    .hero-n { width: 200px; }
 }
 
 @media (max-width: 700px) {
@@ -157,3 +159,5 @@ a { color: inherit; text-decoration: none; }
     .learning-card { inset-inline-start: -5px; }
     .progress-card { inset-inline-end: -5px; }
 }
+
+.logo-mark { height: 30px; width: auto; vertical-align: middle; margin-inline-start: 10px; }
