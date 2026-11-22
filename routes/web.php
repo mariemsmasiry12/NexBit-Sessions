@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LearningRoomController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +33,18 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/student', StudentDashboardController::class)
         ->middleware(EnsureRole::class.':student')->name('student.home');
+
+    // غرفة التعلّم: المشاهدة للطالب والمدرّس صاحب الكورس والأدمن والمرشد (الصلاحية في ModulePolicy)
+    Route::get('/learn/{module}', [LearningRoomController::class, 'show'])->name('learn.show');
+    Route::get('/learn/attachments/{attachment}', [LearningRoomController::class, 'download'])->name('learn.attachments.download');
+
+    // التقدّم والملاحظات للطالب بس
+    Route::middleware(EnsureRole::class.':student')->group(function () {
+        Route::post('/learn/{module}/progress', [LearningRoomController::class, 'progress'])
+            ->middleware('throttle:120,1')->name('learn.progress');
+        Route::post('/learn/{module}/complete', [LearningRoomController::class, 'complete'])->name('learn.complete');
+        Route::put('/learn/{module}/note', [LearningRoomController::class, 'saveNote'])->name('learn.note');
+    });
 
     // لوحات المدرّس والأدمن مؤقتة (بتتبني في المرحلة 3)
     Route::get('/teacher', [DashboardController::class, 'panel'])

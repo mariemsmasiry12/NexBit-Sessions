@@ -27,7 +27,7 @@
                         <div class="pn-muted">لسه ما بدأتهوش</div>
                     @endif
                 </div>
-                <span class="btn" aria-disabled="true" title="مشغّل السيشن بيتضاف في الخطوة الجاية">{{ $continue['state'] === 'resume' ? 'كمّل' : 'ابدأ' }}</span>
+                <a class="btn" href="{{ route('learn.show', $continue['module']) }}">{{ $continue['state'] === 'resume' ? 'كمّل' : 'ابدأ' }}</a>
             </div>
             <div class="pn-bar"><i style="width: {{ $continue['percentage'] }}%"></i></div>
         </div>
@@ -56,8 +56,10 @@
             @forelse ($review as $item)
                 @if ($loop->first)<ul class="pn-list">@endif
                     <li>
-                        <span class="pn-warn">●</span> {{ $item->module->title }}
-                        <div class="pn-muted">السيشن {{ $item->module->session->number }}</div>
+                        <a href="{{ route('learn.show', $item->module) }}">
+                            <span class="pn-warn">●</span> {{ $item->module->title }}
+                            <div class="pn-muted">السيشن {{ $item->module->session->number }} · راجعي الموديول</div>
+                        </a>
                     </li>
                 @if ($loop->last)</ul>@endif
             @empty

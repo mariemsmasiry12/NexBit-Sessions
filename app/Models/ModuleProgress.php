@@ -26,6 +26,13 @@ class ModuleProgress extends Model
         ];
     }
 
+    /** تقدّم الطالب في الموديول (بينشئه لو مش موجود) */
+    public static function forUser(User $user, Module $module): self
+    {
+        return static::where('user_id', $user->id)->where('module_id', $module->id)->first()
+            ?? static::forceCreate(['user_id' => $user->id, 'module_id' => $module->id])->refresh();
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -36,12 +43,12 @@ class ModuleProgress extends Model
         return $this->belongsTo(Module::class);
     }
 
-    /** تحديث موضع الفيديو والنسبة أثناء المشاهدة */
+    /** تحديث موضع الفيديو والنسبة أثناء المشاهدة (النسبة ما بتقلّش لو الطالب رجّع الفيديو) */
     public function recordPosition(int $seconds, int $percentage): void
     {
         $this->forceFill([
             'last_position' => $seconds,
-            'progress_percentage' => max(0, min(100, $percentage)),
+            'progress_percentage' => max((int) $this->progress_percentage, max(0, min(100, $percentage))),
             'status' => $this->status === 'completed' ? 'completed' : 'in_progress',
             'last_seen_at' => now(),
         ])->save();
