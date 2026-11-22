@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ModuleProgress extends Model
+{
+    use HasFactory;
+
+    // لارفيل كان هيخمّنها module_progresses
+    protected $table = 'module_progress';
+
+    // status وneeds_review وcompleted_at بيتحددوا من الكود.
+    protected $fillable = ['progress_percentage', 'last_position'];
+
+    protected function casts(): array
+    {
+        return [
+            'progress_percentage' => 'integer',
+            'last_position' => 'integer',
+            'needs_review' => 'boolean',
+            'last_seen_at' => 'datetime',
+            'completed_at' => 'datetime',
+        ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function module()
+    {
+        return $this->belongsTo(Module::class);
+    }
+
+    /** تحديث موضع الفيديو والنسبة أثناء المشاهدة */
+    public function recordPosition(int $seconds, int $percentage): void
+    {
+        $this->forceFill([
+            'last_position' => $seconds,
+            'progress_percentage' => max(0, min(100, $percentage)),
+            'status' => $this->status === 'completed' ? 'completed' : 'in_progress',
+            'last_seen_at' => now(),
+        ])->save();
+    }
+
+    public function markCompleted(): void
+    {
+        $this->forceFill([
+            'status' => 'completed',
+            'progress_percentage' => 100,
+            'needs_review' => false,
+            'last_seen_at' => now(),
+            'completed_at' => now(),
+        ])->save();
+    }
+}

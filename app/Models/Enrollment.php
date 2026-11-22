@@ -2,17 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToInstitution;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Enrollment extends Model
 {
-    protected $fillable = [
-        'student_id',
-        'course_id',
-        'status',
-        'enrolled_at',
-        'completed_at',
-    ];
+    use HasFactory, BelongsToInstitution;
+
+    // status وenrolled_at وcompleted_at بيتحددوا من الكود.
+    protected $fillable = ['student_id', 'course_id'];
 
     protected function casts(): array
     {
@@ -22,15 +21,18 @@ class Enrollment extends Model
         ];
     }
 
-    // Enrollment belongs to one student
     public function student()
     {
         return $this->belongsTo(User::class, 'student_id');
     }
 
-    // Enrollment belongs to one course
     public function course()
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
     }
 }

@@ -15,8 +15,8 @@
         </nav>
 
         <div class="nav-actions">
-            <a href="#" class="login-link">تسجيل الدخول</a>
-            <a href="#" class="btn btn-small">ابدأ الآن <span>←</span></a>
+            <a href="{{ route('login') }}" class="login-link">تسجيل الدخول</a>
+            <a href="{{ route('register') }}" class="btn btn-small">ابدأ الآن <span>←</span></a>
         </div>
     </div>
 </header>
@@ -170,7 +170,7 @@
                     بنبني تجربة تعلّم بتجمع المعرفة والتطبيق العملي وفرص النمو،
                     وبتتدرج معاك من مبتدئ لحد ما تبقى محترف.
                 </p>
-                <a href="#" class="btn">ابدأ رحلتك <span>←</span></a>
+                <a href="{{ route('register') }}" class="btn">ابدأ رحلتك <span>←</span></a>
             </div>
 
             <div class="nb-card about-list">
@@ -186,7 +186,7 @@
         <span class="section-label">جاهز تبدأ؟</span>
         <h2>ابدأ رحلتك <span class="gradient-text">النهارده.</span></h2>
         <p>سجّل دخولك وكمّل من حيث وقفت.</p>
-        <a href="#" class="btn">تسجيل الدخول <span>←</span></a>
+        <a href="{{ route('login') }}" class="btn">تسجيل الدخول <span>←</span></a>
     </section>
 </main>
 
