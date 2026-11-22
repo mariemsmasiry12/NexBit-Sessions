@@ -12,10 +12,9 @@ test('user can be created with default student role and hashed password', functi
 
     // Create user using factory
     $user = User::factory()->create();
-    
+
     // Reload user from database
     $user->refresh();
-
 
     // Check default role
     expect($user->role)->toBe('student');

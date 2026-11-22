@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Review extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // is_visible للإدارة بس (مراجعة التعليقات).
     protected $fillable = ['rating', 'comment'];

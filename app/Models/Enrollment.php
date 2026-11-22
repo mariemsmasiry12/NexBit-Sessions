@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Enrollment extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // status وenrolled_at وcompleted_at بيتحددوا من الكود.
     protected $fillable = ['student_id', 'course_id'];

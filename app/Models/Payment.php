@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
-    use HasFactory, BelongsToInstitution, AuditsChanges;
+    use AuditsChanges, BelongsToInstitution, HasFactory;
 
     // المبلغ والحالة والمرجع والمستخدم بيتحددوا من الكود، مش من الفورم.
     protected $fillable = ['payment_method', 'receipt_path', 'notes'];

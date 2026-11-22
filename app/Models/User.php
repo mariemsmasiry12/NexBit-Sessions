@@ -17,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, BelongsToInstitution, HasRole, AuditsChanges;
+    use AuditsChanges, BelongsToInstitution, HasFactory, HasRole, Notifiable;
 
     protected function casts(): array
     {

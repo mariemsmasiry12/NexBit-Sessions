@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 // الاسم WorkshopSession لأن Session محجوز للارفيل
 class WorkshopSession extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // status وcourse_id وcreated_by بيتحددوا من الكود (نشر السيشن إجراء مخصوص).
     protected $fillable = ['number', 'title', 'slug', 'summary', 'estimated_minutes'];

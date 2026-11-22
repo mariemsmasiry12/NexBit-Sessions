@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 /** مستوى: Foundations / Builder / Engineer / Professional */
 class Track extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     protected $fillable = ['name', 'slug', 'description', 'sort_order'];
 

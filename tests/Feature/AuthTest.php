@@ -93,7 +93,7 @@ it('logs payment status and amount changes', function () {
 it('keeps audit logs append-only', function () {
     $log = AuditLog::record('test.event');
 
-    expect(fn () => $log->update(['action' => 'tampered']))->toThrow(LogicException::class);
+    expect(fn () => $log->forceFill(['action' => 'tampered'])->save())->toThrow(LogicException::class);
     expect(fn () => $log->delete())->toThrow(LogicException::class);
     expect(AuditLog::count())->toBe(1);
 });

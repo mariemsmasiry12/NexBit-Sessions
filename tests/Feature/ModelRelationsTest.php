@@ -4,6 +4,7 @@ use App\Models\AuditLog;
 use App\Models\Cohort;
 use App\Models\Course;
 use App\Models\Enrollment;
+use App\Models\Institution;
 use App\Models\LearningEvent;
 use App\Models\Module;
 use App\Models\ModuleProgress;
@@ -105,7 +106,7 @@ it('uses the standard notifications table for users', function () {
 
 it('scopes courses to the current institution', function () {
     $mine = Course::factory()->create();
-    $other = \App\Models\Institution::create(['name' => 'Other', 'slug' => 'other']);
+    $other = Institution::create(['name' => 'Other', 'slug' => 'other']);
     $theirs = Course::factory()->create(['institution_id' => $other->id]);
 
     expect(Course::pluck('id')->all())->toContain($mine->id)->not->toContain($theirs->id);

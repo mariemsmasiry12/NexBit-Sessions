@@ -16,7 +16,18 @@ trait HasRole
         return in_array($this->roleEnum(), $roles, true);
     }
 
-    public function isStudent(): bool { return $this->hasRole(Role::Student); }
-    public function isTeacher(): bool { return $this->hasRole(Role::Teacher); }
-    public function isAdmin(): bool { return $this->hasRole(Role::Admin, Role::SuperAdmin); }
+    public function isStudent(): bool
+    {
+        return $this->hasRole(Role::Student);
+    }
+
+    public function isTeacher(): bool
+    {
+        return $this->hasRole(Role::Teacher);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(Role::Admin, Role::SuperAdmin);
+    }
 }

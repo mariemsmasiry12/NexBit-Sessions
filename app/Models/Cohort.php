@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cohort extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // join_code وteacher_id وcourse_id بيتحددوا من الكود.
     protected $fillable = ['name', 'max_members', 'starts_at', 'ends_at', 'is_open'];

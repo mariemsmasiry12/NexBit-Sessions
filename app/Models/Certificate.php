@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Certificate extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // الشهادات بتتصدر من النظام بس، فمفيش fillable.
     protected $fillable = [];

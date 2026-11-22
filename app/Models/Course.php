@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    use HasFactory, BelongsToInstitution;
+    use BelongsToInstitution, HasFactory;
 
     // instructor_id وstatus وinstitution_id مش fillable: بيتحددوا من الكود مش من الفورم.
     protected $fillable = [
