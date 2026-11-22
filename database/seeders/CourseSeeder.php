@@ -15,6 +15,16 @@ class CourseSeeder extends Seeder
 {
     public function run(): void
     {
+        // الكورس لازم له مدرّس (instructor_id إلزامي). نفضّل مدرّس، وبعده أدمن.
+        $instructorId = User::where('role', 'teacher')->value('id')
+            ?? User::whereIn('role', ['admin', 'super_admin'])->value('id');
+
+        if (! $instructorId) {
+            $this->command?->warn('CourseSeeder: مفيش مدرّس ولا أدمن، هيتخطّى الكورس. أنشئي حساب أدمن وشغّلي db:seed تاني.');
+
+            return;
+        }
+
         $category = Category::updateOrCreate(
             ['slug' => 'software-engineering'],
             ['name' => 'هندسة البرمجيات', 'description' => 'أساسيات وتطبيقات هندسة البرمجيات.', 'is_active' => true],
@@ -23,7 +33,7 @@ class CourseSeeder extends Seeder
         $course = Course::updateOrCreate(['slug' => 'foundations'], [
             'category_id' => $category->id,
             'track_id' => Track::where('slug', 'foundations')->value('id'),
-            'instructor_id' => User::where('role', 'teacher')->value('id'),
+            'instructor_id' => $instructorId,
             'title' => 'Foundations',
             'description' => 'المستوى الأول: ابدأ من أول خطوة.',
             'price' => 0,

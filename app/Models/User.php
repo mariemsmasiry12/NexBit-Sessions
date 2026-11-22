@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AuditsChanges;
 use App\Models\Concerns\BelongsToInstitution;
 use App\Models\Concerns\HasRole;
 use Database\Factories\UserFactory;
@@ -16,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, BelongsToInstitution, HasRole;
+    use HasFactory, Notifiable, BelongsToInstitution, HasRole, AuditsChanges;
 
     protected function casts(): array
     {
@@ -24,6 +25,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function auditedAttributes(): array
+    {
+        return [
+            'role' => 'user.role_changed',
+            'institution_id' => 'user.institution_changed',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        // إنشاء حساب بدور غير طالب (مدرّس/أدمن...) لازم يتسجّل
+        static::created(function (User $user) {
+            $role = $user->getAttribute('role');
+
+            if ($role && $role !== 'student') {
+                AuditLog::record('user.created_with_role', $user, [], ['role' => $role]);
+            }
+        });
     }
 
     // الكورسات اللي المستخدم ده مدرّسها

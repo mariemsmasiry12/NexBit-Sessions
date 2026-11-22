@@ -13,6 +13,9 @@ use Database\Seeders\DemoDataSeeder;
 use Illuminate\Database\Eloquent\Model;
 
 it('seeds institution, tracks, course and session 01 idempotently', function () {
+    CurrentInstitution::ensure();
+    User::factory()->create(['role' => 'teacher']);
+
     $this->seed(DatabaseSeeder::class);
     $this->seed(DatabaseSeeder::class);
 
@@ -26,16 +29,26 @@ it('seeds institution, tracks, course and session 01 idempotently', function () 
 });
 
 it('does not create demo accounts outside the local environment', function () {
+    CurrentInstitution::ensure();
+    User::factory()->create(['role' => 'admin']);
+
     $this->seed(DatabaseSeeder::class);
 
     expect(User::where('email', 'like', '%@nexbit.test')->exists())->toBeFalse();
 });
 
+it('skips the course (without failing) when there is no instructor yet', function () {
+    $this->seed(DatabaseSeeder::class);
+
+    expect(Course::count())->toBe(0)->and(Track::count())->toBe(4);
+});
+
 it('creates demo accounts for every role and a working join code', function () {
     CurrentInstitution::ensure();
     Model::unguarded(function () {
-        $this->seed(DatabaseSeeder::class);
-        $this->seed(DemoDataSeeder::class);
+        $this->seed(DemoDataSeeder::class);   // يعمل المدرّس الأول
+        $this->seed(DatabaseSeeder::class);   // يعمل الكورس
+        $this->seed(DemoDataSeeder::class);   // يربط الكوهورت بالكورس
     });
 
     expect(User::where('email', 'admin@nexbit.test')->first()->isAdmin())->toBeTrue()

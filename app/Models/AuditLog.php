@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToInstitution;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 
 class AuditLog extends Model
 {
@@ -12,6 +13,13 @@ class AuditLog extends Model
     public const UPDATED_AT = null;
 
     protected $fillable = [];
+
+    protected static function booted(): void
+    {
+        // السجل للإضافة بس: مفيش تعديل ولا حذف من الكود
+        static::updating(fn () => throw new LogicException('Audit logs are append-only.'));
+        static::deleting(fn () => throw new LogicException('Audit logs are append-only.'));
+    }
 
     protected function casts(): array
     {
