@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\StudentDashboardController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
@@ -29,9 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // لوحة لكل دور (محتواها بيتبني في المرحلة 3)
-    Route::get('/student', [DashboardController::class, 'panel'])
+    Route::get('/student', StudentDashboardController::class)
         ->middleware(EnsureRole::class.':student')->name('student.home');
+
+    // لوحات المدرّس والأدمن مؤقتة (بتتبني في المرحلة 3)
     Route::get('/teacher', [DashboardController::class, 'panel'])
         ->middleware(EnsureRole::class.':teacher')->name('teacher.home');
     Route::get('/admin', [DashboardController::class, 'panel'])

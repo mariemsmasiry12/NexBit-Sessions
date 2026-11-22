@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Cohort;
+use App\Models\Enrollment;
 use App\Models\LearningEvent;
 use App\Models\User;
 use App\Support\CurrentInstitution;
@@ -62,6 +63,11 @@ class RegisterController extends Controller
             ]);
 
             $cohort->members()->attach($user->id);
+
+            // الانضمام لمجموعة بيسجّل الطالب في كورسها
+            if ($cohort->course_id) {
+                Enrollment::firstOrCreate(['student_id' => $user->id, 'course_id' => $cohort->course_id]);
+            }
 
             LearningEvent::record('user.registered', ['cohort_id' => $cohort->id], $user->id);
 
