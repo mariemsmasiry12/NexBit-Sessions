@@ -17,4 +17,10 @@ class ReviewPolicy
     {
         return $actor->id === $review->student_id || $actor->isAdmin();
     }
+
+    public function viewAny(User $actor): bool
+{
+    return $actor->isAdmin();
+}
+
 }

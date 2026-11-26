@@ -24,4 +24,10 @@ class CohortPolicy
     {
         return $actor->isAdmin() || ($actor->isTeacher() && $actor->id === $cohort->teacher_id);
     }
+
+public function create(User $actor): bool
+{
+    return $actor->isAdmin();
+}
+
 }

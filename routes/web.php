@@ -9,7 +9,17 @@ use App\Http\Controllers\StudentDashboardController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', fn () => view('welcome'))->name('home');
+
+// تغيير لغة لوحة الأدمن
+Route::get('/admin-locale/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['ar', 'en'], true), 404);
+
+    session(['admin_locale' => $locale]);
+
+    return back();
+})->name('admin.locale');
 
 // الضيوف
 Route::middleware('guest')->group(function () {
@@ -46,9 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/learn/{module}/note', [LearningRoomController::class, 'saveNote'])->name('learn.note');
     });
 
-    // لوحات المدرّس والأدمن مؤقتة (بتتبني في المرحلة 3)
     Route::get('/teacher', [DashboardController::class, 'panel'])
         ->middleware(EnsureRole::class.':teacher')->name('teacher.home');
-    Route::get('/admin', [DashboardController::class, 'panel'])
-        ->middleware(EnsureRole::class.':admin,advisor,super_admin')->name('admin.home');
+    
 });

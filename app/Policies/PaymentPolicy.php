@@ -23,4 +23,10 @@ class PaymentPolicy
     {
         return $actor->isAdmin();
     }
+
+public function viewAny(User $actor): bool
+{
+    return $actor->isAdmin();
+}
+
 }

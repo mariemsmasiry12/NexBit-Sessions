@@ -13,11 +13,11 @@ enum Role: string
     public function label(): string
     {
         return match ($this) {
-            self::Student => 'طالب',
-            self::Teacher => 'مدرّس',
-            self::Advisor => 'مرشد أكاديمي',
-            self::Admin => 'أدمن',
-            self::SuperAdmin => 'سوبر أدمن',
+            self::Student => __('طالب'),
+            self::Teacher => __('مدرّس'),
+            self::Advisor => __('مرشد أكاديمي'),
+            self::Admin => __('أدمن'),
+            self::SuperAdmin => __('سوبر أدمن'),
         };
     }
 

@@ -19,4 +19,15 @@ class EnrollmentPolicy
     {
         return $actor->isAdmin();
     }
+
+public function viewAny(User $actor): bool
+{
+    return $actor->isAdmin();
+}
+
+public function create(User $actor): bool
+{
+    return $actor->isAdmin();
+}
+
 }
